@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>corner-shape-tall-box-not-painted</title>
+<!--
+  Testcase for corner-shape-tall-box-not-painted. Released under CC0 1.0.
+  Self-contained: no external resources.
+-->
+<style>
+  /* The bug depends on the distance from the left edge of the page to the box, so keep the test box at x = 20px. */
+  body {
+    margin: 20px;
+    font: 16px/1.6 system-ui, sans-serif;
+  }
+
+  .cases {
+    display: flex;
+    gap: 100px;
+  }
+
+  .label {
+    margin: 0 0 0.25rem;
+    font-weight: bold;
+  }
+
+  /* Testcase styles */
+  .test,
+  .reference {
+    width: 200px;
+    height: 20000px;
+    overflow: clip;
+    border: 1px solid black;
+    border-radius: 12px;
+  }
+
+  .test {
+    corner-shape: squircle;
+  }
+
+  .content {
+    height: 100%;
+    background: repeating-linear-gradient(skyblue 0 20px, white 20px 40px);
+  }
+</style>
+</head>
+<body>
+<h1>corner-shape-tall-box-not-painted</h1>
+
+<p>Keep the page zoom at 100%. Both boxes are 20000px tall. Pass if both boxes have a 1px border and blue stripes from top to bottom. Only the shape of the four corners may differ.</p>
+
+<div class="cases">
+  <section>
+    <p class="label">Test (squircle)</p>
+    <div class="test"><div class="content"></div></div>
+  </section>
+
+  <section>
+    <p class="label">Reference (round)</p>
+    <div class="reference"><div class="content"></div></div>
+  </section>
+</div>
+</body>
+</html>
