@@ -6,10 +6,10 @@ updated: 2026-12-26
 features: corner-shape, border-radius, overflow
 status.webkit: not-affected
 status.gecko: unsupported
-status.blink: drafted
+status.blink: reported
 links.webkit:
 links.gecko:
-links.blink:
+links.blink: https://issues.chromium.org/issues/600731072
 links.spec: https://drafts.csswg.org/css-borders-4/#corner-shape-rendering
 ---
 
@@ -174,6 +174,7 @@ WebKit は合格し、Gecko は安定版が未対応なので、どちらのト�
 
 ## 結論
 
-- Blink: `drafted`。Chrome 159、Chromium 159、Canary 162 で再現する。`squircle` の要素の高さが半径のおおむね1400〜2600倍のとき、枠線が太い帯になり、`overflow` で切り抜いた中身が左上の角にしか描かれない。仕様では、枠線は外側と内側の輪郭のあいだに描かれ、中身は内側の輪郭の中に見えるので、期待に反する。検索した範囲に既存の報告は見つからなかったので、報告文を下書きした（[report.blink.en.md](report.blink.en.md)）。
+- Blink: `reported`。Chrome 159、Chromium 159、Canary 162 で再現する。`squircle` の要素の高さが半径のおおむね1400〜2600倍のとき、枠線が太い帯になり、`overflow` で切り抜いた中身が左上の角にしか描かれない。仕様では、枠線は外側と内側の輪郭のあいだに描かれ、中身は内側の輪郭の中に見えるので、期待に反する。検索した範囲に既存の報告は見つからなかったので、報告文を下書きした（[report.blink.en.md](report.blink.en.md)）。
+  2026-12-26 に [Chromium Issue 600731072](https://issues.chromium.org/issues/600731072) として報告した。本文は下書きのまま、手順の欄と問題の説明の欄に分けて送った。Component には Blink>Paint を選んだが、送った件の Component は Blink になった。
 - Gecko: `unsupported`。Firefox 162.0.2 は `corner-shape` に未対応。Firefox Nightly 163.0a1 は値を受け付けるが、角の形を描画に反映しない。wpt.fyi では Firefox 164.0a1 が `corner-shape-squircle.html` に合格しているので、新しい Nightly では描画される可能性がある。その版でこの症状が出るかは確かめていない。
 - WebKit: `not-affected`。Safari 27.3、Safari Technology Preview 27.0、Playwright に同梱の WebKit 27.2 で期待どおりに描かれる。
